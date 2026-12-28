@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<title>Ваня, это всё для тебя ♡</title>
+<style>
+:root{--bg:#0d1629;--panel:#17243c;--gold:#f2d49a;--text:#fff4e5;--muted:#c8d0df;--pink:#ffc9dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% -10%,#344b6b 0,#172943 35%,#0d1629 75%);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}
+.wire{height:25px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 6px;position:relative;z-index:2}
+.wire:before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid #d5bd8c55}
+.bulb{width:9px;height:13px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 12px 4px #f4c76d;animation:blink 1.8s infinite alternate}
+.bulb:nth-child(3n){background:#ffc9dc;box-shadow:0 0 12px 4px #f69bbd;animation-delay:.7s}
+@keyframes blink{to{opacity:.35;filter:brightness(.7)}}
+main{width:min(760px,100%);margin:auto;padding:0 18px 70px}
+section{padding:48px 0;text-align:center;scroll-margin-top:20px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:22px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(42px,11vw,72px);line-height:1.02;font-weight:normal;color:#fff0d3;text-shadow:0 0 30px #f4d49a66;margin:18px 0}
+h2{font-size:clamp(29px,7vw,42px);font-weight:normal;color:var(--gold);margin:10px 0 14px}
+h3{font-weight:normal;color:var(--gold);font-size:24px}
+p{font-size:18px;line-height:1.65;color:#e3e8f0}
+.star{font-size:36px;color:var(--gold);animation:shine 2s infinite alternate}
+@keyframes shine{to{text-shadow:0 0 28px #ffe2a5;transform:scale(1.12)}}
+.btn{border:1px solid #f1d49b;background:linear-gradient(135deg,#f5dfb4,#c69a5a);color:#1a2941;border-radius:999px;padding:14px 23px;font-weight:bold;margin:7px;box-shadow:0 8px 25px #0005}
+.btn.alt{background:#ffffff12;color:var(--text);border-color:#ffffff55;box-shadow:none}
+.card{background:#ffffff0b;border:1px solid #ffffff22;border-radius:23px;padding:22px;margin:18px 0;backdrop-filter:blur(8px);box-shadow:0 14px 35px #0002}
+.small{font:13px Arial,sans-serif;color:#c3ccda}
+.divider{color:#e9c989;letter-spacing:8px;margin:22px}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.counter div{background:#ffffff0d;border:1px solid #ffffff20;border-radius:15px;padding:13px 4px}
+.counter b{display:block;color:var(--gold);font:28px Arial,sans-serif}
+.counter span{font:11px Arial,sans-serif;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.polaroid{background:#fff;color:#34405a;padding:8px 8px 14px;margin:0;box-shadow:0 9px 22px #0005;transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg);margin-top:18px}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#d8dfeb}
+.polaroid figcaption{font-size:14px;padding-top:9px}
+.answers{display:grid;gap:10px;margin-top:18px}
+.answers button{width:100%;margin:0;border:1px solid #ffffff40;border-radius:14px;background:#ffffff12;color:white;padding:13px}
+.answers button:active{background:#f2d49a;color:#17243c}
+#gameResult{color:var(--gold);min-height:28px}
+.hidden{display:none!important}
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:12;width:52px;height:52px;border-radius:50%;padding:0;font-size:21px}
+#surpriseBox{border:1px solid #f2d49a66;background:linear-gradient(145deg,#293653,#171f37)}
+#surpriseMessage{font-size:20px;color:#ffe4ae;line-height:1.6}
+.bigEmoji{font-size:70px;filter:drop-shadow(0 0 16px #f2d49a55)}
+footer{text-align:center;color:#aeb8ca;font:13px Arial,sans-serif;padding:24px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
+@media(max-width:420px){section{padding:38px 0}.card{padding:17px}.counter b{font-size:23px}}
+</style>
+</head>
+<body>
+<div id="snow"></div><canvas id="confetti"></canvas>
+<div class="wire" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+<main>
+<section class="hero" id="home">
+ <div class="eyebrow">маленькое новогоднее чудо</div><div class="star">✦</div>
+ <h1>Для тебя,<br>Ваня</h1>
+ <p>Я спрятала здесь кое-что особенное.<br>Готов заглянуть в нашу маленькую сказку?</p>
+ <button class="btn" onclick="go('together')">Открыть послание ♡</button>
+ <div class="small">❄ листай вниз — впереди сюрпризы ❄</div>
+</section>
+
+<section id="together">
+ <div class="eyebrow">глава первая · наша история</div><h2>С того самого дня ❤️</h2>
+ <p>11 декабря 2025 года началась одна очень важная история — наша.</p>
+ <div class="card">
+  <div class="eyebrow">мы вместе уже</div>
+  <div class="counter">
+   <div><b id="days">—</b><span>дней</span></div>
+   <div><b id="hours">—</b><span>часов</span></div>
+   <div><b id="minutes">—</b><span>минут</span></div>
+  </div>
+  <p class="small">И это только начало. Счётчик обновляется сам ♡</p>
+ </div>
+</section>
+
+<div class="divider" style="text-align:center">✧ ❄ ✧</div>
+<section id="photos">
+ <div class="eyebrow">глава вторая</div><h2>Наш маленький мир</h2>
+ <p>Мои любимые моменты — те, в которых есть ты.</p>
+ <div class="gallery" style="grid-template-columns:1fr 1fr;align-items:start">
+  <figure class="polaroid"><img src="photo1.webp" alt="Наше совместное фото"><figcaption>Моё любимое место — рядом с тобой ♡</figcaption></figure>
+  <figure class="polaroid"><img src="photo2.webp" alt="Два котёнка в новогодних костюмах"><figcaption>Наши пушистые помощники по созданию новогоднего настроения 🐱🎄</figcaption></figure>
+ </div>
+ <p class="small">Здесь уже стоят две фотографии, которые ты прислала ❤️</p>
+</section>
+
+<div class="divider" style="text-align:center">✧ ❄ ✧</div>
+<section id="game">
+ <div class="eyebrow">глава третья · экзамен на любимого</div><h2>Ну-ка, Ваня 😏</h2>
+ <p>Проверим, насколько хорошо ты знаешь свою девушку.</p>
+ <div class="card">
+  <p id="question">Какой главный приз ждёт тебя за прохождение этого сайта?</p>
+  <div class="answers" id="answers">
+   <button onclick="choose(0)">Абонемент на вынос мусора</button>
+   <button onclick="choose(1)">Моя любовь и обнимашки</button>
+   <button onclick="choose(2)">Пожизненный запас оливье</button>
+  </div>
+  <p id="gameResult"></p>
+  <button id="nextQ" class="btn hidden" onclick="nextQuestion()">Следующий вопрос →</button>
+ </div>
+</section>
+
+<div class="divider" style="text-align:center">✧ ❄ ✧</div>
+<section id="letter">
+ <div class="eyebrow">глава четвёртая</div><h2>От всего сердца</h2>
+ <div class="card">
+  <p style="text-align:left">Мой любимый Ваня!<br><br>
+  Спасибо тебе за то, что ты появился в моей жизни. С 11 декабря 2025 года у меня есть ещё больше причин улыбаться, а впереди — столько моментов, которые я хочу прожить вместе с тобой.<br><br>
+  Я желаю тебе в новом году счастья, сил, исполнения желаний и побольше поводов смеяться. Пусть даже самые обычные дни будут уютными, а рядом всегда будут люди, которые тебя любят.<br><br>
+  Я очень дорожу тобой. Давай соберём ещё миллион наших счастливых воспоминаний.<br><br>
+  С Новым годом, мой хороший. Люблю тебя! ❤️</p>
+  <p style="text-align:right;color:var(--gold)">Твоя девочка ♡</p>
+ </div>
+</section>
+
+<section id="final">
+ <div class="eyebrow">последняя глава · осторожно, ловушка</div><h2>Ваня, у тебя подарок!</h2>
+ <p>Но сначала нужно пройти очень серьёзную проверку безопасности.</p>
+ <div class="bigEmoji">🎁</div>
+ <div class="card" id="surpriseBox">
+  <h3>Секретный протокол № 1211</h3>
+  <p id="surpriseMessage">Подтверди, что ты действительно Ваня и готов получить свою награду.</p>
+  <button class="btn" id="surpriseBtn" onclick="surpriseStep()">Я готов, открывай!</button>
+ </div>
+ <p class="small">P.S. Отказаться от любви уже не получится.</p>
+</section>
+<footer>Сделано с любовью специально для Вани · 11.12.2025 → бесконечность ♡</footer>
+</main>
+<audio id="music" src="music.wav" loop preload="none"></audio>
+<button class="btn" id="musicBtn" title="Музыка" onclick="toggleMusic()">♫</button>
+<script>
+// Снег
+const snow=document.getElementById('snow');
+for(let i=0;i<48;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+// Счётчик отношений. Дата начала: 11 декабря 2025.
+function updateCounter(){const start=new Date(2025,11,11,0,0,0);let diff=Math.max(0,Date.now()-start.getTime());let totalMinutes=Math.floor(diff/60000);document.getElementById('days').textContent=Math.floor(totalMinutes/1440);document.getElementById('hours').textContent=Math.floor(totalMinutes%1440/60);document.getElementById('minutes').textContent=totalMinutes%60}
+updateCounter();setInterval(updateCounter,30000);
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+// Мини-игра
+const questions=[
+ {q:'Какой главный приз ждёт тебя за прохождение этого сайта?',a:['Абонемент на вынос мусора','Моя любовь и обнимашки','Пожизненный запас оливье'],correct:1,win:'Верно! Хотя оливье тоже звучит заманчиво 😂❤️'},
+ {q:'Что делать, если девушка говорит «я не голодная», а потом смотрит в твою тарелку?',a:['Защитить еду любой ценой','Поделиться, конечно же','Спрятать тарелку'],correct:1,win:'Идеально! Ты прошёл курс «отношения: базовый уровень» 🏆'},
+ {q:'Сколько раз в день можно обнимать любимую?',a:['Три раза по расписанию','Только по праздникам','Сколько угодно, лимита нет'],correct:2,win:'Правильный ответ! Получаешь виртуальный кубок обнимашек 🫂'}
+];
+let qi=0;
+function choose(n){let q=questions[qi],r=document.getElementById('gameResult');if(n===q.correct){r.textContent=q.win;document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);document.getElementById('nextQ').classList.remove('hidden')}else{r.textContent='Неправильно! Попробуй ещё раз, любимый 😌'}}
+function nextQuestion(){qi++;if(qi>=questions.length){document.getElementById('question').textContent='Экзамен окончен!';document.getElementById('answers').classList.add('hidden');document.getElementById('nextQ').classList.add('hidden');document.getElementById('gameResult').textContent='Официально: Ваня — сертифицированный любимый человек! 🏅';return}let q=questions[qi];document.getElementById('question').textContent=q.q;let a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>choose(i);a.appendChild(b)});document.getElementById('gameResult').textContent='';document.getElementById('nextQ').classList.add('hidden')}
+// Сюрприз-ловушка
+let step=0;
+const surpriseSteps=[
+ ['Проверка личности...','Так-так... Ваня найден. Уровень смешливости: подозрительно высокий. 🤨'],
+ ['Сканирование чувства юмора...','Сканирование завершено. Обнаружено 99,9% готовности смеяться над глупостями. 😂'],
+ ['Подготовка награды...','Внимание! Сейчас будет официальное и совершенно научное объявление... 🥁']
+];
+function surpriseStep(){const msg=document.getElementById('surpriseMessage'),btn=document.getElementById('surpriseBtn');if(step<surpriseSteps.length){msg.textContent=surpriseSteps[step][0];btn.disabled=true;btn.textContent='Проверяем...';setTimeout(()=>{msg.textContent=surpriseSteps[step][1];step++;btn.disabled=false;btn.textContent=step<surpriseSteps.length?'Продолжить проверку':'Получить награду 🏆'},1100);return}
+msg.innerHTML='🏆 <b>ВАНЯ</b> 🏆<br><br>Официально награждается званием:<br><b>«Самый любимый человек, мастер обнимашек и даритель улыбок года»</b><br><br>Награда включает: бесконечные поцелуи, внеплановые обнимашки и право первым выбирать фильм (иногда).<br><br><span style="font-size:27px">❤️😂❤️</span><br><br>И самое главное: ты мой любимый человек. Даже наши пушистые новогодние помощники это подтверждают. ❤️';btn.textContent='Получить ещё одну порцию любви';btn.onclick=()=>{msg.textContent='Поздравляем! Вы выиграли безлимитную подписку на любовь. Автопродление: навсегда. 😂❤️';btn.disabled=true;confetti()};btn.textContent='Забрать награду ❤️';confetti()}
+function confetti(){const c=document.getElementById('confetti'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let bits=Array.from({length:130},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,s:3+Math.random()*5,h:Math.random()*360}));let frames=0;function draw(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(b=>{ctx.fillStyle=`hsl(${b.h},85%,75%)`;ctx.fillRect(b.x,b.y,b.s,b.s*1.7);b.y+=b.v;b.x+=Math.sin(b.y/22);});if(++frames<180)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height)}draw()}
+async function toggleMusic(){const a=document.getElementById('music'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='♫'}catch(e){alert('Положи свой аудиофайл рядом с index.html и назови его music.wav.')}}else{a.pause();b.textContent='♪'}}
+</script>
+</body></html>
